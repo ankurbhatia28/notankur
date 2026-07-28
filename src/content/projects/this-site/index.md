@@ -2,7 +2,7 @@
 title: "notankur.com"
 description: "This site — a static Astro blog deployed on Cloudflare Pages."
 date: "2026-07-27"
-repoURL: "https://github.com/CHANGEME/notankur"
+repoURL: "https://github.com/ankurbhatia28/notankur"
 ---
 
 A small personal site built on [Astro](https://astro.build) using the

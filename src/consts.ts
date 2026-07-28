@@ -26,10 +26,6 @@ export const PROJECTS: Metadata = {
 export const SOCIALS: Socials = [
   {
     NAME: "GitHub",
-    HREF: "https://github.com/CHANGEME",
-  },
-  {
-    NAME: "X",
-    HREF: "https://x.com/CHANGEME",
+    HREF: "https://github.com/ankurbhatia28",
   },
 ];
