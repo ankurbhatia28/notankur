@@ -58,6 +58,18 @@ Two repo secrets drive it:
 - `CLOUDFLARE_API_TOKEN`
 - `CLOUDFLARE_ACCOUNT_ID`
 
+## Config that lives outside this repo
+
+A few things are configured in Cloudflare rather than in code, so they won't
+show up in a `git grep`:
+
+- **`www` → apex redirect** — a Single Redirect rule on the zone
+  (Rules → Redirect Rules). Pages' `_redirects` file can't do this: it matches
+  on paths only, not hostnames.
+- **Custom domains** — `notankur.com` and `www.notankur.com` are attached to
+  the Pages project; certs renew automatically.
+- **Email routing** — `ankur@notankur.com` forwards to a verified address.
+
 ## Site-wide settings
 
 `src/consts.ts` — title, description, contact email, social links, and how many
