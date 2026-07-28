@@ -28,4 +28,8 @@ export const SOCIALS: Socials = [
     NAME: "GitHub",
     HREF: "https://github.com/ankurbhatia28",
   },
+  {
+    NAME: "X",
+    HREF: "https://x.com/ankurbhatia28",
+  },
 ];
