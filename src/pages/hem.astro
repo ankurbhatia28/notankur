@@ -37,19 +37,6 @@ import Container from "@components/Container.astro";
           />
         </div>
 
-        <div class="space-y-2">
-          <label for="hem-note" class="block text-sm font-medium">
-            Note for Ankur <span class="opacity-60">(optional)</span>
-          </label>
-          <textarea
-            id="hem-note"
-            name="note"
-            rows="4"
-            maxlength="1000"
-            class="w-full rounded-sm border border-black/15 bg-white px-3 py-2 text-base text-black outline-none focus:border-black/40 dark:border-white/20 dark:bg-neutral-800 dark:text-white dark:focus:border-white/40"
-          ></textarea>
-        </div>
-
         <p
           id="hem-error"
           class="hidden text-sm text-red-600 dark:text-red-400"
@@ -98,7 +85,6 @@ import Container from "@components/Container.astro";
       event.preventDefault();
       const data = new FormData(form);
       const password = String(data.get("password") ?? "").trim();
-      const note = String(data.get("note") ?? "").trim();
 
       if (!password) {
         showError("Enter the password from your card first.");
@@ -112,7 +98,7 @@ import Container from "@components/Container.astro";
         const res = await fetch("/api/hem-unlock", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ password, note }),
+          body: JSON.stringify({ password }),
         });
         const json = await res.json().catch(() => null);
 

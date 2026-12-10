@@ -53,11 +53,9 @@ export const onRequest = async ({
   }
 
   let password = "";
-  let note = "";
   try {
     const body = JSON.parse(raw);
     password = typeof body.password === "string" ? body.password : "";
-    note = typeof body.note === "string" ? body.note.trim() : "";
   } catch {
     return json({ ok: false, error: "bad request" }, 400);
   }
@@ -81,7 +79,7 @@ export const onRequest = async ({
       body: JSON.stringify({
         topic: env.NTFY_TOPIC,
         title: "Hem unlocked his gift 🎁",
-        message: note || "(no note)",
+        message: "Time to send the gift card.",
         tags: ["gift"],
         priority: 4,
         ...(email && { email }),
