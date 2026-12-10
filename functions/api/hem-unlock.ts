@@ -3,7 +3,7 @@
 // Checks Hem's password against HEM_PASSWORD and, on a match, sends a push
 // notification via ntfy.sh. Both values are set as environment variables in
 // the Cloudflare Pages dashboard and never live in the repo.
-// Remove this file along with src/pages/for-hem-*.astro once the gift is sent.
+// Remove this file along with src/pages/hem.astro once the gift is sent.
 
 type Env = {
   HEM_PASSWORD?: string;

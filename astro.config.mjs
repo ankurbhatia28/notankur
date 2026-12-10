@@ -8,7 +8,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   site: "https://notankur.com",
   integrations: [
-    sitemap({ filter: (page) => !page.includes("/for-hem-") }),
+    sitemap({ filter: (page) => new URL(page).pathname !== "/hem/" }),
     mdx(),
     pagefind(),
   ],
