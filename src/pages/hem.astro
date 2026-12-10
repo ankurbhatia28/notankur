@@ -1,0 +1,136 @@
+---
+// Hidden gift page for Hem. Not linked anywhere, kept out of the sitemap
+// (astro.config.mjs) and search (noindex). The password is checked by
+// functions/api/hem-unlock.ts against the HEM_PASSWORD env var.
+// Remove this page and that function once the gift has been sent.
+import Layout from "@layouts/Layout.astro";
+import Container from "@components/Container.astro";
+---
+
+<Layout title="Hi Hem" description="A little something." noindex>
+  <Container>
+    <div class="space-y-8">
+      <!-- TODO: Ankur edits copy -->
+      <div class="animate space-y-3">
+        <h1 class="text-2xl font-semibold text-black dark:text-white">
+          Hi Hem 👋
+        </h1>
+        <p>Enter the password from your card to unlock your gift.</p>
+      </div>
+
+      <form id="hem-form" class="animate space-y-5" novalidate>
+        <div class="space-y-2">
+          <label for="hem-password" class="block text-sm font-medium">
+            Password
+          </label>
+          <input
+            id="hem-password"
+            name="password"
+            type="text"
+            required
+            maxlength="200"
+            autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            class="w-full rounded-sm border border-black/15 bg-white px-3 py-2 text-base text-black outline-none focus:border-black/40 dark:border-white/20 dark:bg-neutral-800 dark:text-white dark:focus:border-white/40"
+          />
+        </div>
+
+        <div class="space-y-2">
+          <label for="hem-note" class="block text-sm font-medium">
+            Note for Ankur <span class="opacity-60">(optional)</span>
+          </label>
+          <textarea
+            id="hem-note"
+            name="note"
+            rows="4"
+            maxlength="1000"
+            class="w-full rounded-sm border border-black/15 bg-white px-3 py-2 text-base text-black outline-none focus:border-black/40 dark:border-white/20 dark:bg-neutral-800 dark:text-white dark:focus:border-white/40"
+          ></textarea>
+        </div>
+
+        <p
+          id="hem-error"
+          class="hidden text-sm text-red-600 dark:text-red-400"
+          role="alert"
+        >
+        </p>
+
+        <button
+          type="submit"
+          class="w-full rounded-sm border border-black/15 bg-black px-4 py-2.5 font-medium text-white transition-opacity hover:opacity-85 disabled:opacity-50 sm:w-auto dark:border-white/20 dark:bg-white dark:text-black"
+        >
+          Unlock
+        </button>
+      </form>
+
+      <!-- TODO: Ankur edits copy -->
+      <div id="hem-done" class="hidden space-y-3" role="status">
+        <p class="text-lg text-black dark:text-white">
+          Got it! Ankur's been notified and your gift is on its way to your
+          inbox shortly. 🎁
+        </p>
+      </div>
+    </div>
+  </Container>
+</Layout>
+
+<script>
+  const WRONG = "Hmm, that's not it. Check your card.";
+  const FAILED = "Something went wrong, try again in a minute.";
+
+  function setup() {
+    const form = document.getElementById("hem-form") as HTMLFormElement | null;
+    const error = document.getElementById("hem-error");
+    const done = document.getElementById("hem-done");
+    if (!form || !error || !done || form.dataset.ready) return;
+    form.dataset.ready = "true";
+
+    const button = form.querySelector("button")!;
+
+    function showError(message: string) {
+      error!.textContent = message;
+      error!.classList.remove("hidden");
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const password = String(data.get("password") ?? "").trim();
+      const note = String(data.get("note") ?? "").trim();
+
+      if (!password) {
+        showError("Enter the password from your card first.");
+        return;
+      }
+
+      error.classList.add("hidden");
+      button.disabled = true;
+
+      try {
+        const res = await fetch("/api/hem-unlock", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password, note }),
+        });
+        const json = await res.json().catch(() => null);
+
+        if (res.ok && json?.ok) {
+          form.classList.add("hidden");
+          done.classList.remove("hidden");
+        } else if (res.ok && json?.ok === false) {
+          showError(WRONG);
+        } else {
+          showError(FAILED);
+        }
+      } catch {
+        showError(FAILED);
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+
+  document.addEventListener("astro:page-load", setup);
+</script>
