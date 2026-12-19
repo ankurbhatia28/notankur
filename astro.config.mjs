@@ -7,11 +7,7 @@ import tailwindcss from "@tailwindcss/vite";
 // https://astro.build/config
 export default defineConfig({
   site: "https://notankur.com",
-  integrations: [
-    sitemap({ filter: (page) => new URL(page).pathname !== "/hem/" }),
-    mdx(),
-    pagefind(),
-  ],
+  integrations: [sitemap(), mdx(), pagefind()],
   vite: {
     plugins: [tailwindcss()],
   },
